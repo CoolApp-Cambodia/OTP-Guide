@@ -1,0 +1,54 @@
+name: SDK or API bug
+description: Something in the Java SDK, PHP SDK or REST API doesn't work as documented.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a key secret, a real code, or a customer's phone number.** Key IDs are fine. Use the test number `+855000000001` in examples.
+  - type: dropdown
+    id: sdk
+    attributes:
+      label: Where
+      options:
+        - Java SDK (kh.com.coolapp:coolapp-otp-java-sdk)
+        - PHP SDK (coolapp/otp-php-sdk)
+        - REST API (no SDK)
+        - Samples in this repository
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SDK version
+      placeholder: "0.1.0"
+  - type: input
+    id: runtime
+    attributes:
+      label: Java or PHP version, and framework
+      placeholder: "Java 21, Spring Boot 4.2 / PHP 8.3, Laravel 13"
+  - type: dropdown
+    id: key
+    attributes:
+      label: Key type
+      options:
+        - Test key
+        - Live key
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The call you made, what you expected, and what you got (HTTP status, status field, exception class). Remove secrets and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Code to reproduce
+      render: text
+  - type: input
+    id: verification
+    attributes:
+      label: Verification ID (optional)
+      description: The id from the start call (starts with VE) helps us find it in our logs.

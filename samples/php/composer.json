@@ -1,0 +1,11 @@
+{
+    "name": "example/coolapp-otp-php-sample",
+    "description": "Passwordless sign-in with CoolApp OTP, in plain PHP",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2",
+        "coolapp/otp-php-sdk": "^0.1"
+    },
+    "autoload": {"psr-4": {"App\\": "src/"}}
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Account, billing or security
+    url: mailto:contact@coolapp.com.kh
+    about: Email CoolApp for anything about your business account, charges, or a security problem. Don't report security problems in a public issue.
+  - name: Developer guide
+    url: https://github.com/CoolApp-Cambodia/OTP-Guide#readme
+    about: How CoolApp OTP works, SDK setup, sign-in flows and code screens.

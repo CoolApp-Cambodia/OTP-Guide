@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoolApp OTP · Developer guide</title>
+<meta name="description" content="Send sign-in codes to your customers in CoolApp. Guides, Java and PHP SDKs, sign-in flows, ready-made code screens and brand assets.">
+<link rel="icon" href="assets/brand/coolapp-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="samples/web/coolapp-otp.css">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="ca-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol><symbol id="ca-message-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5z"/><circle cx="8.5" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r=".9" fill="currentColor" stroke="none"/></symbol><symbol id="ca-otp-input" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="3"/><circle cx="7" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="17" cy="12" r="1.1" fill="currentColor" stroke="none"/></symbol><symbol id="ca-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5z"/></symbol><symbol id="ca-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="ca-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="ca-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m16 7 2.5 2.5"/><path d="M18.5 4.5 21 7"/></symbol><symbol id="ca-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></symbol><symbol id="ca-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="ca-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol><symbol id="ca-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><circle cx="12" cy="16" r=".9" fill="currentColor" stroke="none"/></symbol><symbol id="ca-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9.5 9.5 5 5"/><path d="m14.5 9.5-5 5"/></symbol><symbol id="ca-log-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m10 16 4-4-4-4"/><path d="M14 12H3"/></symbol><symbol id="ca-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m16 16 4-4-4-4"/><path d="M20 12H9"/></symbol><symbol id="ca-user-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11 2 2 4-4"/></symbol><symbol id="ca-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol><symbol id="ca-device-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="m9 10 2 2 4-4"/></symbol><symbol id="ca-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol><symbol id="ca-coolapp" viewBox="0 0 300 300"><g transform="translate(0 300) scale(.1 -.1)"><path fill="#ffffff" d="M1314 2606 c-350 -57 -652 -272 -822 -586 -141 -260 -171 -602 -76 -886 27 -82 82 -199 115 -246 11 -14 19 -33 19 -43 0 -9 -19 -81 -41 -160 -66 -228 -59 -235 182 -175 l168 42 30 -21 c17 -12 72 -42 123 -66 368 -174 825 -128 1151 116 94 70 228 216 286 311 234 379 226 854 -21 1228 -146 223 -420 410 -686 471 -113 26 -320 33 -428 15z m246 -338 c0 -7 -29 -29 -63 -48 -88 -49 -223 -187 -269 -275 -63 -122 -83 -203 -83 -340 1 -138 17 -211 71 -321 93 -189 260 -321 474 -375 116 -29 270 -23 383 15 91 30 87 30 87 12 0 -21 -104 -100 -191 -146 -124 -65 -211 -85 -369 -84 -124 0 -143 3 -230 32 -218 72 -380 215 -476 417 -54 116 -74 207 -74 343 0 374 254 686 625 767 78 17 115 18 115 3z"/></g></symbol></svg>
+
+<header class="top">
+  <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="#top"><img src="assets/brand/coolapp-logo.svg" alt=""> CoolApp OTP <small>Developer guide</small></a>
+  <nav>
+    <a href="#quickstart">Quick start</a>
+    <a href="#flows">Flows</a>
+    <a href="#styles">Code screens</a>
+    <a href="#brand">Brand</a>
+    <a href="https://github.com/CoolApp-Cambodia/OTP-Guide">GitHub</a>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="layout">
+<aside class="side" aria-label="Contents">
+  <h4>Start</h4>
+  <a href="#top">Overview</a>
+  <a href="#how">How it works</a>
+  <a href="#before">Before you start</a>
+  <a href="#quickstart">Quick start</a>
+  <h4>SDKs</h4>
+  <a href="#java">Java</a>
+  <a href="#php">PHP</a>
+  <a href="#rest">REST API (any language)</a>
+  <h4>Design</h4>
+  <a href="#flows">Sign-in flows</a>
+  <a href="#styles">Code screens</a>
+  <a href="#kit">Buttons and icons</a>
+  <a href="#brand">Brand and wording</a>
+  <h4>Reference</h4>
+  <a href="#security">Security checklist</a>
+  <a href="#reference">Statuses and limits</a>
+  <a href="#faq">FAQ</a>
+</aside>
+
+<main>
+<div class="doc">
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div>
+    <span class="eyebrow">CoolApp Verify · OTP</span>
+    <h1>Sign-in codes your customers get <span>in CoolApp</span></h1>
+    <p class="lead">Your server asks for a code, CoolApp delivers it to the person's CoolApp and checks what they type.
+      Two API calls, no SMS gateway to run, and your brand name on every code.</p>
+    <div class="hero-actions">
+      <a class="btn btn-pri" href="#quickstart">Quick start</a>
+      <a class="btn btn-sec" href="#styles">See the code screens</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>6 digits</b><span>per code</span></div>
+      <div class="fact"><b>5 min</b><span>before it expires</span></div>
+      <div class="fact"><b>5 tries</b><span>then it locks</span></div>
+    </div>
+  </div>
+  <div class="phone" aria-label="Example: a code arriving in CoolApp">
+    <div class="phone-screen">
+      <div class="phone-time">9:41</div>
+      <div class="notif">
+        <div class="notif-head"><img src="assets/brand/coolapp-logo.svg" alt=""><b>CoolApp OTP</b><span>now</span></div>
+        <p><b>Your Shop</b> sign-in code:
+          <span class="otp-code">482 913</span>
+          It expires in 5 minutes. Never share it with anyone.</p>
+      </div>
+      <p class="phone-note">Illustration. Codes come from CoolApp OTP, CoolApp's official sender, under your verified brand name.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HOW ================= -->
+<section id="how">
+  <h2>How it works</h2>
+  <p>CoolApp OTP is two calls from <b>your server</b>: <b>start</b> sends a code, <b>check</b> tests what the person typed.
+    The browser or mobile app only ever talks to your server. Your Verify key never leaves it.</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 800 470" role="img" aria-label="Sequence: the person enters a phone number, your server starts a verification, CoolApp sends the code in CoolApp, the person types it, your server checks it and signs them in.">
+      <style>
+        .ln{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4}
+        .hd{fill:var(--card-2);stroke:var(--line)}
+        .ht{fill:var(--ink);font-size:13px;font-weight:700;text-anchor:middle}
+        .ar{stroke:var(--ink2);stroke-width:1.5;fill:none;marker-end:url(#ah)}
+        .ar.p{stroke:var(--pri)}
+        .ar.r{stroke-dasharray:5 4}
+        .mt{fill:var(--ink2);font-size:12px;text-anchor:middle}
+        .mt.p{fill:var(--pri);font-weight:600}
+        .nb{fill:var(--pri-soft);stroke:var(--pri-line)}
+        .nt{fill:var(--pri);font-size:11px;font-weight:700;text-anchor:middle}
+      </style>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink2)"/></marker></defs>
+      <rect class="hd" x="20" y="10" width="140" height="36" rx="8"/><text class="ht" x="90" y="33">Person + CoolApp</text>
+      <rect class="hd" x="225" y="10" width="140" height="36" rx="8"/><text class="ht" x="295" y="33">Your app or site</text>
+      <rect class="hd" x="430" y="10" width="140" height="36" rx="8"/><text class="ht" x="500" y="33">Your server</text>
+      <rect class="hd" x="635" y="10" width="140" height="36" rx="8"/><text class="ht" x="705" y="33">CoolApp Verify</text>
+      <line class="ln" x1="90" y1="46" x2="90" y2="460"/><line class="ln" x1="295" y1="46" x2="295" y2="460"/>
+      <line class="ln" x1="500" y1="46" x2="500" y2="460"/><line class="ln" x1="705" y1="46" x2="705" y2="460"/>
+
+      <text class="mt" x="192" y="76">types phone number</text><path class="ar" d="M92 84H291"/>
+      <text class="mt" x="397" y="110">POST /otp/start</text><path class="ar" d="M297 118H496"/>
+      <circle class="nb" cx="602" cy="139" r="10"/><text class="nt" x="602" y="143">A</text>
+      <text class="mt p" x="602" y="164">sendOtp(phone, requestKey)</text><path class="ar p" d="M502 172H701"/>
+      <text class="mt" x="397" y="198">code in CoolApp, under your brand</text><path class="ar p" d="M703 206H94"/>
+      <text class="mt" x="602" y="232">id, status: pending</text><path class="ar r" d="M703 240H504"/>
+      <text class="mt" x="397" y="266">masked number (the ID stays here)</text><path class="ar r" d="M498 274H299"/>
+      <text class="mt" x="192" y="300">types the 6 digits</text><path class="ar" d="M92 308H291"/>
+      <text class="mt" x="397" y="334">POST /otp/check</text><path class="ar" d="M297 342H496"/>
+      <circle class="nb" cx="602" cy="363" r="10"/><text class="nt" x="602" y="367">B</text>
+      <text class="mt p" x="602" y="388">verifyOtp(id, code)</text><path class="ar p" d="M502 396H701"/>
+      <text class="mt" x="602" y="420">status: approved</text><path class="ar r" d="M703 428H504"/>
+      <text class="mt" x="397" y="446">signed in (approval used once)</text><path class="ar r" d="M498 454H299"/>
+    </svg>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><span class="tag tag-pri">A · Start</span><h4>When someone wants to sign in</h4>
+      <p>Your server sends their phone number. CoolApp sends a six-digit code to their CoolApp and returns a verification <b>ID</b>.
+        Keep the ID in the person's server-side session.</p></div>
+    <div class="card"><span class="tag tag-ok">B · Check</span><h4>When they type the code</h4>
+      <p>Your server sends the ID from the session and the code. If the status is <code>approved</code>, sign them in and forget the ID.</p></div>
+  </div>
+</section>
+
+<!-- ================= BEFORE ================= -->
+<section id="before">
+  <h2>Before you start</h2>
+  <ol class="steps">
+    <li><b>Open CoolApp Business</b>Create your business account. Ask your CoolApp contact for access if you don't have it yet.</li>
+    <li><b>Make a test key</b>In <i>Verify (OTP)</i>, make a key. You get a <b>key ID</b> (starts with <code>VK_test_</code>) and a <b>secret</b>.
+      The secret is shown once: save it in your server's settings.</li>
+    <li><b>Build with the test key</b>Test keys are free and only send to people in your team, plus a reserved test number that never gets a message:
+      <code>+855000000001</code> with the code <code>000000</code>.</li>
+    <li><b>Get verified</b>Set your <b>brand</b> (the name customers read on every code) and upload your registration document.
+      CoolApp checks that the business is real. Every owner is told in CoolApp when it's done.</li>
+    <li><b>Switch to a live key</b>After approval, make a live key, lock it to your server's IP address, and put it in production.</li>
+  </ol>
+  <table>
+    <thead><tr><th></th><th>Test key</th><th>Live key</th></tr></thead>
+    <tbody>
+      <tr><td>Who gets codes</td><td>Your team's numbers and <code>+855000000001</code></td><td>Any CoolApp user</td></tr>
+      <tr><td>Cost</td><td>Free</td><td>Paid from your business balance. Numbers not on CoolApp cost nothing.</td></tr>
+      <tr><td>Needs Get verified</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Brand on the code</td><td>Your brand</td><td>Your approved brand</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn"><b>Keep the secret on the server.</b> Never put it in a mobile app, a web page, a public repository or a log.
+    Key IDs aren't secret and may appear in logs; secrets never should. When you replace a key, the old secret keeps working for 24 hours.</div>
+</section>
+
+<!-- ================= QUICK START ================= -->
+<section id="quickstart">
+  <h2>Quick start</h2>
+  <p>Install the SDK for your language, set two environment variables, then make the two calls.</p>
+
+  <div class="code">
+    <div class="code-head"><button class="tab" data-lang="java">Maven</button><button class="tab" data-lang="gradle">Gradle</button><button class="tab" data-lang="php">PHP</button><button class="tab" data-lang="curl">curl</button><button class="copy" type="button">Copy</button></div>
+<pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;kh.com.coolapp&lt;/groupId&gt;
+  &lt;artifactId&gt;coolapp-otp-java-sdk&lt;/artifactId&gt;
+  &lt;version&gt;0.1.0&lt;/version&gt;
+&lt;/dependency&gt;</code></pre>
+<pre><code>implementation("kh.com.coolapp:coolapp-otp-java-sdk:0.1.0")</code></pre>
+<pre><code>composer require coolapp/otp-php-sdk</code></pre>
+<pre><code># No SDK needed: any language that can send HTTPS works. See "REST API".
+export COOLAPP_KEY_ID=VK_test_...
+export COOLAPP_SECRET=...</code></pre>
+  </div>
+
+  <div class="code">
+    <div class="code-head"><button class="tab" data-lang="java">Java</button><button class="tab" data-lang="php">PHP</button><button class="tab" data-lang="curl">curl</button><button class="copy" type="button">Copy</button></div>
+<pre><code>import kh.com.coolapp.otp.Client;
+import java.util.UUID;
+
+// One client for the whole app. It is thread-safe.
+var otp = new Client(System.getenv("COOLAPP_KEY_ID"), System.getenv("COOLAPP_SECRET"));
+
+// A. Start. Save the request key first and reuse it only for retries of this send.
+String requestKey = UUID.randomUUID().toString();
+var start = otp.sendOtp("+855000000001", requestKey);
+// start.status() is "pending"; keep start.id() in the server-side session
+
+// B. Check what the person typed. Keep the code a String: "012345" is not 12345.
+var result = otp.verifyOtp(start.id(), "000000");
+if ("approved".equals(result.status())) {
+  // sign them in, then forget the ID
+}</code></pre>
+<pre><code>&lt;?php
+require __DIR__ . '/vendor/autoload.php';
+
+$otp = new CoolApp\Otp\Client(getenv('COOLAPP_KEY_ID'), getenv('COOLAPP_SECRET'));
+
+// A. Start. Save the request key first and reuse it only for retries of this send.
+$requestKey = bin2hex(random_bytes(16));
+$start = $otp-&gt;sendOtp('+855000000001', $requestKey);
+// $start['status'] is 'pending'; keep $start['id'] in $_SESSION
+
+// B. Check what the person typed. Keep the code a string: '012345' is not 12345.
+$result = $otp-&gt;verifyOtp($start['id'], '000000');
+if ($result['status'] === 'approved') {
+    // sign them in, then forget the ID
+}</code></pre>
+<pre><code># A. Start
+curl -s https://otp.coolapp.com.kh/verify/v1/verifications \
+  -u "$COOLAPP_KEY_ID:$COOLAPP_SECRET" \
+  -H 'Content-Type: application/json' \
+  -d '{"to":"+855000000001","channel":"auto","idempotency_key":"3f1c9a7e-5b2d-4e8f-9a61-0c7d2b4e8a10"}'
+
+# B. Check (use the "id" from the start response)
+curl -s https://otp.coolapp.com.kh/verify/v1/verification-checks \
+  -u "$COOLAPP_KEY_ID:$COOLAPP_SECRET" \
+  -H 'Content-Type: application/json' \
+  -d '{"verification_id":"VE...","code":"000000"}'</code></pre>
+  </div>
+  <div class="callout ok"><b>Try it without a phone.</b> With a test key, <code>+855000000001</code> always takes the code <code>000000</code>
+    and no message is sent. Any other code counts as a wrong try.</div>
+</section>
+
+<!-- ================= JAVA ================= -->
+<section id="java">
+  <h2>Java</h2>
+  <p>Java 21 or later. Package <code>kh.com.coolapp:coolapp-otp-java-sdk</code> on Maven Central;
+    see all versions on <a href="https://central.sonatype.com/artifact/kh.com.coolapp/coolapp-otp-java-sdk">Maven Central</a>.</p>
+  <table>
+    <thead><tr><th>Method</th><th>Returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>new Client(keyId, secret)</code><br><code>new Client(keyId, secret, baseUrl)</code></td><td>A thread-safe client. Make one and reuse it. <code>baseUrl</code> defaults to <code>https://otp.coolapp.com.kh</code>.</td></tr>
+      <tr><td><code>sendOtp(to)</code><br><code>sendOtp(to, requestKey)</code><br><code>sendOtp(to, requestKey, channel)</code></td><td><code>Verification</code>: <code>id()</code>, <code>status()</code>, <code>expiresAt()</code>, <code>attemptsLeft()</code>, <code>channel()</code>…</td></tr>
+      <tr><td><code>verifyOtp(id, code)</code></td><td><code>CheckResult</code>: <code>verificationId()</code>, <code>status()</code>, <code>attemptsLeft()</code></td></tr>
+    </tbody>
+  </table>
+  <p><b>Errors.</b> Catch <code>ApiException</code> (HTTP error, with <code>statusCode()</code>) before <code>IOException</code> (network).
+    A malformed code throws <code>IllegalArgumentException</code> before anything is sent. If you catch <code>InterruptedException</code>, restore the interrupt flag.</p>
+
+  <h3>Spring Boot</h3>
+  <p>A complete, runnable sign-in: <a href="samples/java-spring-boot/src/main/java/com/example/otp/OtpController.java">samples/java-spring-boot</a>. The heart of it:</p>
+  <div class="code">
+    <div class="code-head"><button class="tab" data-lang="java">OtpController.java</button><button class="copy" type="button">Copy</button></div>
+<pre><code>@PostMapping("/check")
+public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; check(@RequestBody CheckRequest body, HttpSession session,
+                                                 HttpServletRequest request) throws InterruptedException {
+  String code = body.code() == null ? "" : body.code().trim();
+  if (!code.matches("[0-9]{6}")) return error(400, "invalid_code");
+
+  // One check at a time per session, so an approval is consumed exactly once.
+  synchronized (WebUtils.getSessionMutex(session)) {
+    Challenge c = (Challenge) session.getAttribute(CHALLENGE);
+    if (c == null || c.verificationId() == null) return error(409, "start_again");
+
+    Client.CheckResult r;
+    try {
+      r = otp.verifyOtp(c.verificationId(), code);
+    } catch (IOException e) {
+      session.removeAttribute(CHALLENGE);   // unclear result: ask for a new code
+      return error(502, "start_again");
+    }
+
+    switch (r.status()) {
+      case "approved" -&gt; {
+        session.removeAttribute(CHALLENGE);  // consume once
+        request.changeSessionId();           // new session ID after sign-in
+        session.setAttribute("user.phone", c.phone());
+        return ResponseEntity.ok(Map.of("status", "approved"));
+      }
+      case "pending" -&gt; {
+        return ResponseEntity.ok(Map.of("status", "pending",
+            "attemptsLeft", r.attemptsLeft() == null ? 0 : r.attemptsLeft()));
+      }
+      default -&gt; {                            // expired, failed, canceled, max_attempts_reached
+        session.removeAttribute(CHALLENGE);
+        return ResponseEntity.ok(Map.of("status", r.status()));
+      }
+    }
+  }
+}</code></pre>
+  </div>
+  <div class="code">
+    <div class="code-head"><span class="file">Run the sample</span><button class="copy" type="button">Copy</button></div>
+<pre><code>cd samples/java-spring-boot
+export COOLAPP_KEY_ID=VK_test_...  COOLAPP_SECRET=...
+mvn spring-boot:run
+# open http://localhost:8080, enter +855000000001 and the code 000000</code></pre>
+  </div>
+</section>
+
+<!-- ================= PHP ================= -->
+<section id="php">
+  <h2>PHP</h2>
+  <p>PHP 8.2 or later with the cURL extension. Package <a href="https://packagist.org/packages/coolapp/otp-php-sdk"><code>coolapp/otp-php-sdk</code></a> on Packagist.</p>
+  <table>
+    <thead><tr><th>Method</th><th>Returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>new Client($keyId, $secret, $baseUrl = 'https://otp.coolapp.com.kh')</code></td><td>The client.</td></tr>
+      <tr><td><code>sendOtp($to, $requestKey = null, $channel = 'auto')</code></td><td>Array: <code>id</code>, <code>status</code>, <code>expires_at</code>, <code>attempts_left</code>, <code>channel</code>…</td></tr>
+      <tr><td><code>verifyOtp($id, $code)</code></td><td>Array: <code>verification_id</code>, <code>status</code>, <code>attempts_left</code></td></tr>
+    </tbody>
+  </table>
+  <p><b>Errors.</b> HTTP errors throw <code>CoolApp\Otp\ApiException</code> (status in <code>getCode()</code>). Network failures throw <code>RuntimeException</code>.
+    A malformed code throws <code>InvalidArgumentException</code>. Don't log <code>$e-&gt;response</code>: it can contain personal data.</p>
+
+  <h3>Plain PHP</h3>
+  <p>A runnable sign-in with sessions and no framework: <a href="samples/php/src/OtpController.php">samples/php</a>.
+    PHP's default session handler locks the session for each request, so two checks for the same person can't overlap.</p>
+  <div class="code">
+    <div class="code-head"><span class="file">Run the sample</span><button class="copy" type="button">Copy</button></div>
+<pre><code>cd samples/php
+composer install
+export COOLAPP_KEY_ID=VK_test_...  COOLAPP_SECRET=...
+php -S 127.0.0.1:8000 -t public public/index.php
+# open http://127.0.0.1:8000</code></pre>
+  </div>
+
+  <h3>Laravel</h3>
+  <p>A drop-in controller with routes, rate limits and a cache lock: <a href="samples/php-laravel/OtpController.php">samples/php-laravel/OtpController.php</a>.
+    Laravel sessions aren't locked by default, so the sample marks each approved ID as used in the cache.</p>
+  <div class="code">
+    <div class="code-head"><button class="tab" data-lang="php">routes/web.php</button><button class="copy" type="button">Copy</button></div>
+<pre><code>Route::post('/otp/start', [OtpController::class, 'start'])-&gt;middleware('throttle:5,1');
+Route::post('/otp/check', [OtpController::class, 'check'])-&gt;middleware('throttle:10,1');</code></pre>
+  </div>
+</section>
+
+<!-- ================= REST ================= -->
+<section id="rest">
+  <h2>REST API (any language)</h2>
+  <p>Base URL <code>https://otp.coolapp.com.kh/verify/v1</code>. JSON in and out.
+    Authenticate with <b>HTTP Basic over HTTPS</b>: the key ID as the user name, the secret as the password.
+    Use a 5-second connect timeout and a 15-second overall timeout, and don't follow redirects.</p>
+
+  <h3>POST /verifications · start</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>to</code></td><td>Phone number in international form, such as <code>+85512345678</code>. A number beginning with 0 is Cambodian: turn <code>012 345 678</code> into <code>+85512345678</code> on your server.</td></tr>
+      <tr><td><code>channel</code></td><td><code>auto</code> (default) lets CoolApp choose, or <code>coolapp</code> to send only in CoolApp.</td></tr>
+      <tr><td><code>idempotency_key</code></td><td>Optional, recommended. A random value you save before sending. Sending again with the same key returns the same verification instead of a second code. Reusing a key with a different body is refused.</td></tr>
+    </tbody>
+  </table>
+  <div class="code">
+    <div class="code-head"><span class="file">200 · response</span><button class="copy" type="button">Copy</button></div>
+<pre><code>{
+  "id": "VE...",
+  "to": "+855000000001",
+  "channel": "coolapp",
+  "status": "pending",
+  "expires_at": "2026-12-27T07:42:17Z",
+  "attempts_left": 5,
+  "created_at": "2026-12-27T07:37:17Z"
+}</code></pre>
+  </div>
+
+  <h3>POST /verification-checks · check</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>verification_id</code></td><td>The <code>id</code> from the start call, read from your server-side session.</td></tr>
+      <tr><td><code>code</code></td><td>Exactly six digits, as a string.</td></tr>
+    </tbody>
+  </table>
+  <div class="code">
+    <div class="code-head"><span class="file">200 · response</span><button class="copy" type="button">Copy</button></div>
+<pre><code>{ "verification_id": "VE...", "status": "pending", "attempts_left": 4 }</code></pre>
+  </div>
+  <p>Check that <code>verification_id</code> in the response matches the one you sent. Any non-2xx response is an error; the body can contain personal data, so don't show it to users or log it in full.</p>
+</section>
+
+<!-- ================= FLOWS ================= -->
+<section id="flows">
+  <h2>Sign-in flows</h2>
+  <p>The same two calls fit many moments. Pick the flow that matches what you need to prove, and always tie the code to <b>one person, one purpose and one session</b>.</p>
+
+  <div class="grid3">
+    <div class="card"><span class="tag tag-pri">Most common</span><h4><a href="#flow-passwordless">Passwordless sign-in</a></h4><p>The phone number is the account. No passwords to forget.</p></div>
+    <div class="card"><span class="tag tag-info">New users</span><h4><a href="#flow-signup">Sign-up</a></h4><p>Prove the number belongs to the person before you create the account.</p></div>
+    <div class="card"><span class="tag tag-info">Extra safety</span><h4><a href="#flow-2step">Password + code</a></h4><p>A second step after the password, for new devices or always.</p></div>
+    <div class="card"><span class="tag tag-ok">Signed-in</span><h4><a href="#flow-stepup">Confirm an action</a></h4><p>A code right before a payment, transfer or settings change.</p></div>
+    <div class="card"><span class="tag tag-ok">Signed-in</span><h4><a href="#flow-change">Change phone number</a></h4><p>Confirm the old number first, then prove the new one.</p></div>
+    <div class="card"><span class="tag tag-pri">Recovery</span><h4><a href="#flow-recover">Account recovery</a></h4><p>Reset a password with a code instead of an email link.</p></div>
+  </div>
+
+  <h3 id="flow-passwordless">1 · Passwordless sign-in</h3>
+  <ol class="steps">
+    <li><span class="who who-user">Person</span>Types their phone number and taps <b>Send code</b>.</li>
+    <li><span class="who who-server">Server</span>Normalizes the number, makes a request key, saves <code>{phone, purpose: "sign_in", requestKey}</code> in the session, then calls <b>start</b>. Saves the returned ID in the session.</li>
+    <li><span class="who who-app">App</span>Shows the code screen with the masked number (<code>+855 12 *** 678</code>), a 5-minute timer, <b>Resend</b> after 30 seconds and <b>Change number</b>.</li>
+    <li><span class="who who-user">Person</span>Opens CoolApp, reads the code, types it. Phones can fill it from the notification.</li>
+    <li><span class="who who-server">Server</span>Calls <b>check</b> with the ID from the session. <code>approved</code>: remove the ID, start a fresh session, find or create the account. <code>pending</code>: show the tries left.</li>
+  </ol>
+
+  <h3 id="flow-signup">2 · Sign-up</h3>
+  <ol class="steps">
+    <li><span class="who who-user">Person</span>Fills in the sign-up form with their phone number.</li>
+    <li><span class="who who-server">Server</span>Validates the form and keeps it in the session, <b>without creating the account yet</b>. Starts a verification with purpose <code>sign_up</code>.</li>
+    <li><span class="who who-server">Server</span>On <code>approved</code>, creates the account with the verified number and marks it verified. If the number already has an account, sign them in instead of making a second one.</li>
+  </ol>
+  <div class="callout"><b>Tip.</b> Don't tell people whether a number already has an account before the code is approved. It stops others from checking who uses your service.</div>
+
+  <h3 id="flow-2step">3 · Password + code (two-step)</h3>
+  <ol class="steps">
+    <li><span class="who who-user">Person</span>Enters email or phone and password.</li>
+    <li><span class="who who-server">Server</span>If the password is right, <b>don't sign in yet</b>. Save <code>{userId, purpose: "2step"}</code> in the session and start a verification to the number on the account, not a number from the form.</li>
+    <li><span class="who who-server">Server</span>On <code>approved</code>, sign in. Offer <b>Trust this device for 30 days</b> to skip the code next time on the same device.</li>
+  </ol>
+
+  <h3 id="flow-stepup">4 · Confirm an action (step-up)</h3>
+  <ol class="steps">
+    <li><span class="who who-user">Person</span>Is already signed in and taps <b>Transfer $250</b>.</li>
+    <li><span class="who who-server">Server</span>Saves the pending action, such as <code>{purpose: "transfer", amount: 250, to: "…", userId}</code>, and starts a verification to the account's number.</li>
+    <li><span class="who who-app">App</span>Shows a sheet that names the action and amount: <i>Enter the code to send $250.00 to Sok Dara</i>.</li>
+    <li><span class="who who-server">Server</span>On <code>approved</code>, runs exactly the saved action, once. Never take the amount or recipient again from the request that carries the code.</li>
+  </ol>
+
+  <h3 id="flow-change">5 · Change phone number</h3>
+  <ol class="steps">
+    <li><span class="who who-server">Server</span>Confirms the person first: a step-up code to the <b>current</b> number (or their password if the old number is lost; then add a waiting period).</li>
+    <li><span class="who who-server">Server</span>Starts a second verification to the <b>new</b> number with purpose <code>change_phone</code>.</li>
+    <li><span class="who who-server">Server</span>On <code>approved</code>, saves the new number and tells the person on the old number that it changed.</li>
+  </ol>
+
+  <h3 id="flow-recover">6 · Account recovery</h3>
+  <ol class="steps">
+    <li><span class="who who-user">Person</span>Taps <b>Forgot password</b> and enters their number.</li>
+    <li><span class="who who-server">Server</span>Always shows the code screen, whether or not the number has an account, but only starts a verification when it does.</li>
+    <li><span class="who who-server">Server</span>On <code>approved</code>, lets them set a new password, then ends their other sessions.</li>
+  </ol>
+
+  <h3>Resend, change number and retries</h3>
+  <ul>
+    <li><b>Resend.</b> Turn the button on after 30 seconds. While a code is pending, asking again for the same number sends the same code again; tell people to use the latest message.</li>
+    <li><b>Network retries.</b> If the start call times out, retry with the <b>same</b> request key. You won't send two codes.</li>
+    <li><b>Unclear check.</b> If a check times out, don't retry it. Drop the ID and ask the person for a new code.</li>
+    <li><b>Change number.</b> Go back to the phone step and forget the old ID.</li>
+  </ul>
+</section>
+
+<!-- ================= STYLES ================= -->
+<section id="styles">
+  <h2>Code screens</h2>
+  <p>Six ready-made styles built on one small component: <a href="samples/web/coolapp-otp.js">coolapp-otp.js</a> and <a href="samples/web/coolapp-otp.css">coolapp-otp.css</a>.
+    No framework needed. Try them here; the demo is simulated: <b>000000</b> is right, anything else is a wrong try.</p>
+
+  <div class="demo-tabs" role="tablist">
+    <button type="button" data-demo="boxes">Six boxes</button>
+    <button type="button" data-demo="single">One field</button>
+    <button type="button" data-demo="inline">Inline</button>
+    <button type="button" data-demo="modal">Step-up sheet</button>
+    <button type="button" data-demo="dark">Dark</button>
+    <button type="button" data-demo="khmer">ខ្មែរ</button>
+  </div>
+  <div class="demo">
+    <div class="stage" id="demo-stage"></div>
+    <div class="demo-notes"><div id="demo-notes-body"></div>
+      <div class="demo-hint">Simulated. Nothing is sent. Use 000000 to approve.</div></div>
+  </div>
+
+  <h3>Use the component</h3>
+  <div class="code">
+    <div class="code-head"><button class="tab" data-lang="html">HTML</button><button class="copy" type="button">Copy</button></div>
+<pre><code>&lt;link rel="stylesheet" href="coolapp-otp.css"&gt;
+&lt;div id="code"&gt;&lt;/div&gt;
+&lt;script src="coolapp-otp.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const otp = CoolAppOtp.mount(document.getElementById('code'), {
+    style: 'boxes',            // 'boxes' | 'single' | 'compact'
+    onComplete(code) {         // six digits typed or pasted
+      fetch('/otp/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })   // a string, so leading zeros stay
+      });
+    }
+  });
+&lt;/script&gt;</code></pre>
+  </div>
+  <p>A full sign-in page (phone step, code step, timer, resend, English and Khmer) is in <a href="samples/web/index.html">samples/web/index.html</a>. Both server samples serve it.</p>
+
+  <h3>Good code screens</h3>
+  <div class="grid2">
+    <div class="card"><h4>Make typing easy</h4><ul>
+      <li><code>inputmode="numeric"</code> for the number pad</li>
+      <li><code>autocomplete="one-time-code"</code> so phones can fill it in</li>
+      <li>Accept paste of the whole code into any box</li>
+      <li>Check automatically on the sixth digit</li></ul></div>
+    <div class="card"><h4>Say what's happening</h4><ul>
+      <li>Show where the code went: "in CoolApp", masked number</li>
+      <li>Show the time left and the tries left</li>
+      <li>Explain errors in plain words, next to the input</li>
+      <li>Always offer <b>Change number</b></li></ul></div>
+  </div>
+</section>
+
+<!-- ================= KIT ================= -->
+<section id="kit">
+  <h2>Buttons and icons</h2>
+  <p>A small, consistent set for every step of a CoolApp OTP sign-in. The buttons are in
+    <a href="samples/web/coolapp-otp.css">coolapp-otp.css</a>; the icons are 24&nbsp;px line icons that take the text color.</p>
+
+  <h3>Buttons</h3>
+  <div class="kit-panel">
+    <div class="kit-row"><span class="kit-label">Main action</span>
+      <button class="ca-btn ca-btn--brand" type="button"><svg class="ca-logo" aria-hidden="true"><use href="#ca-coolapp"/></svg><span>Send code in CoolApp</span></button>
+      <button class="ca-btn" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-shield-check"/></svg><span>Verify</span></button>
+      <button class="ca-btn" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-log-in"/></svg><span>Sign in</span></button>
+      <button class="ca-btn" type="button"><span>Continue</span><svg class="ca-icon" aria-hidden="true"><use href="#ca-arrow-right"/></svg></button>
+    </div>
+    <div class="kit-row"><span class="kit-label">Second action</span>
+      <button class="ca-btn ca-btn--outline" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-refresh"/></svg><span>Resend code</span></button>
+      <button class="ca-btn ca-btn--soft" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-send"/></svg><span>Send code</span></button>
+      <button class="ca-btn ca-btn--ghost" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-edit"/></svg><span>Change number</span></button>
+    </div>
+    <div class="kit-row"><span class="kit-label">Outcome</span>
+      <button class="ca-btn ca-btn--success" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-check-circle"/></svg><span>Confirm transfer</span></button>
+      <button class="ca-btn ca-btn--danger" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-x-circle"/></svg><span>Cancel transfer</span></button>
+      <button class="ca-btn ca-btn--ghost" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-log-out"/></svg><span>Sign out</span></button>
+    </div>
+    <div class="kit-row"><span class="kit-label">States</span>
+      <button class="ca-btn" type="button" id="kit-busy"><svg class="ca-icon" aria-hidden="true"><use href="#ca-shield-check"/></svg><span>Verify (click me)</span></button>
+      <button class="ca-btn" type="button" aria-busy="true" disabled><span>Verifying</span></button>
+      <button class="ca-btn" type="button" disabled><svg class="ca-icon" aria-hidden="true"><use href="#ca-shield-check"/></svg><span>Verify</span></button>
+      <button class="ca-btn ca-btn--outline" type="button" disabled><svg class="ca-icon" aria-hidden="true"><use href="#ca-clock"/></svg><span>Resend in 0:24</span></button>
+    </div>
+    <div class="kit-row"><span class="kit-label">Sizes</span>
+      <button class="ca-btn ca-btn--sm" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-send"/></svg><span>Small</span></button>
+      <button class="ca-btn" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-send"/></svg><span>Medium</span></button>
+      <button class="ca-btn ca-btn--lg" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-send"/></svg><span>Large</span></button>
+      <button class="ca-btn ca-btn--pill" type="button"><span>Pill</span></button>
+      <button class="ca-btn ca-btn--icon ca-btn--outline" type="button" aria-label="Resend code"><svg class="ca-icon" aria-hidden="true"><use href="#ca-refresh"/></svg></button>
+      <button class="ca-btn ca-btn--icon ca-btn--ghost" type="button" aria-label="Change number"><svg class="ca-icon" aria-hidden="true"><use href="#ca-edit"/></svg></button>
+    </div>
+    <div class="kit-row" lang="km"><span class="kit-label">ខ្មែរ</span>
+      <button class="ca-btn ca-btn--brand" type="button"><svg class="ca-logo" aria-hidden="true"><use href="#ca-coolapp"/></svg><span>ផ្ញើលេខកូដតាម CoolApp</span></button>
+      <button class="ca-btn" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-shield-check"/></svg><span>ផ្ទៀងផ្ទាត់</span></button>
+      <button class="ca-btn" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-log-in"/></svg><span>ចូលគណនី</span></button>
+      <button class="ca-btn ca-btn--outline" type="button"><svg class="ca-icon" aria-hidden="true"><use href="#ca-refresh"/></svg><span>ផ្ញើលេខកូដម្តងទៀត</span></button>
+    </div>
+  </div>
+
+  <div class="code">
+    <div class="code-head"><button class="tab" data-lang="html">HTML</button><button class="copy" type="button">Copy</button></div>
+<pre><code>&lt;link rel="stylesheet" href="coolapp-otp.css"&gt;
+
+&lt;!-- Main action, with an icon from the sprite --&gt;
+&lt;button class="ca-btn" type="submit"&gt;
+  &lt;svg class="ca-icon" aria-hidden="true"&gt;&lt;use href="coolapp-otp-icons.svg#ca-shield-check"/&gt;&lt;/svg&gt;
+  &lt;span&gt;Verify&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Other kinds and sizes --&gt;
+&lt;button class="ca-btn ca-btn--brand"&gt;…Send code in CoolApp&lt;/button&gt;
+&lt;button class="ca-btn ca-btn--outline ca-btn--sm"&gt;Resend code&lt;/button&gt;
+&lt;button class="ca-btn ca-btn--ghost"&gt;Change number&lt;/button&gt;
+&lt;button class="ca-btn ca-btn--block ca-btn--lg"&gt;Sign in&lt;/button&gt;
+
+&lt;!-- While waiting for your server --&gt;
+&lt;button class="ca-btn" aria-busy="true" disabled&gt;&lt;span&gt;Verify&lt;/span&gt;&lt;/button&gt;</code></pre>
+  </div>
+
+  <h3>Which button where</h3>
+  <table>
+    <thead><tr><th>Step</th><th>Button</th><th>Kind</th><th>ខ្មែរ</th></tr></thead>
+    <tbody>
+      <tr><td>Phone number</td><td><svg class="ca-icon" aria-hidden="true"><use href="#ca-send"/></svg> Send code in CoolApp</td><td><code>ca-btn--brand</code>, full width</td><td class="km">ផ្ញើលេខកូដតាម CoolApp</td></tr>
+      <tr><td>Code, one field</td><td><svg class="ca-icon" aria-hidden="true"><use href="#ca-shield-check"/></svg> Verify</td><td>primary, full width; off until 6 digits</td><td class="km">ផ្ទៀងផ្ទាត់</td></tr>
+      <tr><td>Code, six boxes</td><td>No button: checks on the sixth digit</td><td>show a spinner in the boxes' place</td><td></td></tr>
+      <tr><td>Code not received</td><td><svg class="ca-icon" aria-hidden="true"><use href="#ca-refresh"/></svg> Resend code</td><td>outline or link; shows <i>Resend in 0:24</i> first</td><td class="km">ផ្ញើលេខកូដម្តងទៀត</td></tr>
+      <tr><td>Wrong number</td><td><svg class="ca-icon" aria-hidden="true"><use href="#ca-edit"/></svg> Change number</td><td>ghost or link</td><td class="km">ប្តូរលេខទូរស័ព្ទ</td></tr>
+      <tr><td>Password + code</td><td><svg class="ca-icon" aria-hidden="true"><use href="#ca-log-in"/></svg> Sign in</td><td>primary</td><td class="km">ចូលគណនី</td></tr>
+      <tr><td>Approved</td><td>Continue <svg class="ca-icon" aria-hidden="true"><use href="#ca-arrow-right"/></svg></td><td>primary; or move on by itself</td><td class="km">បន្ត</td></tr>
+      <tr><td>Step-up sheet</td><td><svg class="ca-icon" aria-hidden="true"><use href="#ca-check-circle"/></svg> Confirm transfer · Cancel</td><td>success + ghost</td><td class="km">បញ្ជាក់ការផ្ទេរ · បោះបង់</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>Name the action.</b> "Verify", "Sign in", "Confirm transfer" say what happens; "OK" and "Submit" don't.
+    Keep one main button per screen, and use the CoolApp brand button only where the code is sent in CoolApp.</div>
+
+  <h3>Icons</h3>
+  <p>Download one, or use the sprite with all of them: <a href="assets/icons/coolapp-otp-icons.svg" download>coolapp-otp-icons.svg</a>.</p>
+  <div class="icon-grid"><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-phone"/></svg><b>Phone number</b><code>phone</code><a href="assets/icons/phone.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-message-code"/></svg><b>Code in CoolApp</b><code>message-code</code><a href="assets/icons/message-code.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-otp-input"/></svg><b>Code field</b><code>otp-input</code><a href="assets/icons/otp-input.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-send"/></svg><b>Send code</b><code>send</code><a href="assets/icons/send.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-shield-check"/></svg><b>Verified</b><code>shield-check</code><a href="assets/icons/shield-check.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-lock"/></svg><b>Secure</b><code>lock</code><a href="assets/icons/lock.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-key"/></svg><b>API key</b><code>key</code><a href="assets/icons/key.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-refresh"/></svg><b>Resend code</b><code>refresh</code><a href="assets/icons/refresh.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-clock"/></svg><b>Expires</b><code>clock</code><a href="assets/icons/clock.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-check-circle"/></svg><b>Approved</b><code>check-circle</code><a href="assets/icons/check-circle.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-alert-circle"/></svg><b>Wrong code</b><code>alert-circle</code><a href="assets/icons/alert-circle.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-x-circle"/></svg><b>Failed</b><code>x-circle</code><a href="assets/icons/x-circle.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-log-in"/></svg><b>Sign in</b><code>log-in</code><a href="assets/icons/log-in.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-log-out"/></svg><b>Sign out</b><code>log-out</code><a href="assets/icons/log-out.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-user-check"/></svg><b>Account verified</b><code>user-check</code><a href="assets/icons/user-check.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-edit"/></svg><b>Change number</b><code>edit</code><a href="assets/icons/edit.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-device-check"/></svg><b>Trusted device</b><code>device-check</code><a href="assets/icons/device-check.svg" download>SVG</a></div><div class="icon-tile"><svg class="ca-icon" aria-hidden="true"><use href="#ca-arrow-right"/></svg><b>Continue</b><code>arrow-right</code><a href="assets/icons/arrow-right.svg" download>SVG</a></div></div>
+
+  <h3>Button images</h3>
+  <p>For mock-ups, slides and app-store screenshots. In a real app, build the button with the CSS above or your platform's own button, using the same colors, so the text stays sharp and translatable.</p>
+  <div class="btn-imgs"><figure><img src="assets/buttons/send-code-in-coolapp-en.svg" alt=""><img src="assets/buttons/send-code-in-coolapp-km.svg" alt=""><figcaption><code>send-code-in-coolapp</code> · <a href="assets/buttons/send-code-in-coolapp-en.svg" download>EN</a> · <a href="assets/buttons/send-code-in-coolapp-km.svg" download>KM</a></figcaption></figure><figure><img src="assets/buttons/verify-en.svg" alt=""><img src="assets/buttons/verify-km.svg" alt=""><figcaption><code>verify</code> · <a href="assets/buttons/verify-en.svg" download>EN</a> · <a href="assets/buttons/verify-km.svg" download>KM</a></figcaption></figure><figure><img src="assets/buttons/sign-in-en.svg" alt=""><img src="assets/buttons/sign-in-km.svg" alt=""><figcaption><code>sign-in</code> · <a href="assets/buttons/sign-in-en.svg" download>EN</a> · <a href="assets/buttons/sign-in-km.svg" download>KM</a></figcaption></figure><figure><img src="assets/buttons/continue-en.svg" alt=""><img src="assets/buttons/continue-km.svg" alt=""><figcaption><code>continue</code> · <a href="assets/buttons/continue-en.svg" download>EN</a> · <a href="assets/buttons/continue-km.svg" download>KM</a></figcaption></figure><figure><img src="assets/buttons/confirm-en.svg" alt=""><img src="assets/buttons/confirm-km.svg" alt=""><figcaption><code>confirm</code> · <a href="assets/buttons/confirm-en.svg" download>EN</a> · <a href="assets/buttons/confirm-km.svg" download>KM</a></figcaption></figure><figure><img src="assets/buttons/resend-code-en.svg" alt=""><img src="assets/buttons/resend-code-km.svg" alt=""><figcaption><code>resend-code</code> · <a href="assets/buttons/resend-code-en.svg" download>EN</a> · <a href="assets/buttons/resend-code-km.svg" download>KM</a></figcaption></figure><figure><img src="assets/buttons/change-number-en.svg" alt=""><img src="assets/buttons/change-number-km.svg" alt=""><figcaption><code>change-number</code> · <a href="assets/buttons/change-number-en.svg" download>EN</a> · <a href="assets/buttons/change-number-km.svg" download>KM</a></figcaption></figure></div>
+</section>
+
+<!-- ================= BRAND ================= -->
+<section id="brand">
+  <h2>Brand and wording</h2>
+  <p>Tell people the code comes in <b>CoolApp</b>, so they know where to look. Use these assets on screens that send CoolApp OTP codes, as shown here.</p>
+
+  <h3>The CoolApp logo</h3>
+  <p>The official logo, as used on <a href="https://coolapp.com.kh/">coolapp.com.kh</a> and the CoolApp app: a speech bubble with a crescent moon.</p>
+  <div class="logo-row">
+    <div class="logo-tile"><img src="assets/brand/coolapp-logo.svg" alt="CoolApp logo">
+      <span>Color · <a href="assets/brand/coolapp-logo.svg" download>SVG</a> · <a href="assets/brand/coolapp-logo-512.png" download>PNG 512</a></span></div>
+    <div class="logo-tile" style="background:linear-gradient(135deg,#2e61e1,#0b47b6);color:#fff;border-color:#0b47b6"><img src="assets/brand/coolapp-logo-white.svg" alt="CoolApp logo, white">
+      <span>White, on CoolApp blue · <a href="assets/brand/coolapp-logo-white.svg" download style="color:#fff">SVG</a></span></div>
+    <div class="logo-tile" style="background:#fff;color:#14151c;border-color:#d7dae5"><img src="assets/brand/coolapp-logo-blue.svg" alt="CoolApp logo, one color">
+      <span>One color, for print · <a href="assets/brand/coolapp-logo-blue.svg" download style="color:#0f4abb">SVG</a></span></div>
+  </div>
+  <p class="muted">Keep clear space around the logo of at least a quarter of its width. Smallest size: 20 px.
+    Don't stretch, rotate, recolor, crop the bubble's tail, or put the crescent on its own.</p>
+
+  <h3>“Code sent in CoolApp” badge</h3>
+  <p>Put it near the code input so people know to open CoolApp.</p>
+  <div class="logo-row">
+    <div class="logo-tile" style="background:#fff;color:#14151c;border-color:#d7dae5"><img class="badge-img" src="assets/brand/badge-code-sent-in-coolapp-light.svg" alt="Code sent in CoolApp">
+      <span>Light · <a href="assets/brand/badge-code-sent-in-coolapp-light.svg" download style="color:#0f4abb">SVG</a></span></div>
+    <div class="logo-tile dark"><img class="badge-img" src="assets/brand/badge-code-sent-in-coolapp-dark.svg" alt="Code sent in CoolApp">
+      <span>Dark · <a href="assets/brand/badge-code-sent-in-coolapp-dark.svg" download style="color:#7fa7ff">SVG</a></span></div>
+  </div>
+
+  <h3>Colors</h3>
+  <div class="swatches">
+    <div class="swatch"><i style="background:linear-gradient(135deg,#2e61e1,#0b47b6)"></i><div><b>Logo gradient</b><code>#2E61E1 → #0B47B6</code></div></div>
+    <div class="swatch"><i style="background:#0f4abb"></i><div><b>CoolApp Blue</b><code>#0F4ABB</code></div></div>
+    <div class="swatch"><i style="background:#0b3d9e"></i><div><b>Blue, pressed</b><code>#0B3D9E</code></div></div>
+    <div class="swatch"><i style="background:#e4f0fe"></i><div><b>Blue, soft</b><code>#E4F0FE</code></div></div>
+    <div class="swatch"><i style="background:#7fa7ff"></i><div><b>Blue on dark</b><code>#7FA7FF</code></div></div>
+    <div class="swatch"><i style="background:#14151c"></i><div><b>Ink</b><code>#14151C</code></div></div>
+    <div class="swatch"><i style="background:#157a39"></i><div><b>Approved</b><code>#157A39</code></div></div>
+    <div class="swatch"><i style="background:#c01b1b"></i><div><b>Error</b><code>#C01B1B</code></div></div>
+  </div>
+  <p>Use your own colors for your app. Use CoolApp Blue only for the logo, the badge and the place that says the code is in CoolApp.</p>
+
+  <h3>Type</h3>
+  <table>
+    <thead><tr><th>Use</th><th>Latin</th><th>Khmer</th></tr></thead>
+    <tbody>
+      <tr><td>Titles</td><td>Inter, 600–700</td><td class="km-title">Khmer OS Muol Light</td></tr>
+      <tr><td>Text, buttons, labels</td><td>Inter, 400–600</td><td class="km">Khmer OS Siemreap (fallback Noto Sans Khmer)</td></tr>
+      <tr><td>The code digits</td><td colspan="2">A monospace font, Latin digits, never Khmer numerals</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Words to use</h3>
+  <table>
+    <thead><tr><th>Where</th><th>English</th><th>ខ្មែរ</th></tr></thead>
+    <tbody>
+      <tr><td>Phone step</td><td>We'll send a six-digit code to your CoolApp.</td><td class="km">យើងនឹងផ្ញើលេខកូដ ៦ ខ្ទង់ ទៅកាន់ CoolApp របស់អ្នក។</td></tr>
+      <tr><td>Button</td><td>Send code</td><td class="km">ផ្ញើលេខកូដ</td></tr>
+      <tr><td>Badge</td><td>Code sent in CoolApp</td><td class="km">លេខកូដត្រូវបានផ្ញើតាម CoolApp</td></tr>
+      <tr><td>Code step title</td><td>Enter the code</td><td class="km">បញ្ចូលលេខកូដ</td></tr>
+      <tr><td>Code step text</td><td>Open CoolApp and enter the code we sent to +855 12 *** 678.</td><td class="km">សូមបើក CoolApp ហើយបញ្ចូលលេខកូដដែលយើងបានផ្ញើទៅ +855 12 *** 678។</td></tr>
+      <tr><td>Wrong code</td><td>That code is not right. 4 tries left.</td><td class="km">លេខកូដមិនត្រឹមត្រូវ។ នៅសល់ ៤ ដងទៀត។</td></tr>
+      <tr><td>Expired</td><td>The code has expired. Ask for a new one.</td><td class="km">លេខកូដបានផុតកំណត់ហើយ។ សូមស្នើលេខកូដថ្មី។</td></tr>
+      <tr><td>Locked</td><td>Too many wrong tries. Ask for a new code.</td><td class="km">បញ្ចូលខុសច្រើនដងពេក។ សូមស្នើលេខកូដថ្មី។</td></tr>
+      <tr><td>Links</td><td>Resend code · Change number</td><td class="km">ផ្ញើលេខកូដម្តងទៀត · ប្តូរលេខទូរស័ព្ទ</td></tr>
+      <tr><td>Not on CoolApp</td><td>We couldn't send a code to this number. Is it on CoolApp?</td><td class="km">មិនអាចផ្ញើលេខកូដទៅលេខនេះបានទេ។ តើលេខនេះមាននៅលើ CoolApp ឬទេ?</td></tr>
+    </tbody>
+  </table>
+
+  <div class="dodont">
+    <div class="card"><h4>✓ Do</h4><ul>
+      <li>Say "CoolApp" where the code is sent</li>
+      <li>Use your own brand name for your product</li>
+      <li>Show the badge near the code input</li>
+      <li>Remind people never to share the code</li></ul></div>
+    <div class="card dont"><h4>✕ Don't</h4><ul>
+      <li>Suggest CoolApp made or runs your app</li>
+      <li>Use "CoolApp" or the CoolApp logo in your own product name or app icon</li>
+      <li>Call it an SMS if it's sent in CoolApp</li>
+      <li>Ask for the code by phone call or chat</li></ul></div>
+  </div>
+  <div class="callout"><b>Your brand on the code.</b> Customers read your verified brand name on every code, sent by <i>CoolApp OTP</i>, CoolApp's official sender.
+    CoolApp refuses brand names that look like a bank, a ministry or CoolApp itself: choose the name of your own product.</div>
+</section>
+
+<!-- ================= SECURITY ================= -->
+<section id="security">
+  <h2>Security checklist</h2>
+  <ul class="checklist">
+    <li>The Verify secret lives only on your server, in environment settings, never in code, apps or logs.</li>
+    <li>Live keys are locked to your servers' IP addresses.</li>
+    <li>The verification ID stays in the server-side session. Never accept an ID sent by the browser or app.</li>
+    <li>Each ID is bound to one phone number, one purpose (sign-in, transfer…) and one session.</li>
+    <li>Checks for the same ID run one at a time, and an approval is used <b>once</b>. An approved ID keeps answering <code>approved</code>, even for a different code, so your server must forget it after use.</li>
+    <li>After sign-in, start a new session ID.</li>
+    <li>Your own rate limits per IP and per phone number on the start endpoint, so nobody can make you send thousands of codes.</li>
+    <li>Codes stay strings, are never logged, and are never shown back.</li>
+    <li>A check that times out is not retried: ask for a fresh code.</li>
+    <li>Only <code>approved</code> grants access. <code>pending</code> doesn't mean delivered.</li>
+  </ul>
+</section>
+
+<!-- ================= REFERENCE ================= -->
+<section id="reference">
+  <h2>Statuses and limits</h2>
+  <table>
+    <thead><tr><th>Status</th><th>Means</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><code>pending</code></td><td>Code sent (or being sent), not yet approved.</td><td>Show the code screen. After a wrong code, show <code>attempts_left</code>.</td></tr>
+      <tr><td><code>approved</code></td><td>The right code was typed.</td><td>Do the action once, then forget the ID.</td></tr>
+      <tr><td><code>expired</code></td><td>Five minutes passed.</td><td>Offer a new code.</td></tr>
+      <tr><td><code>max_attempts_reached</code></td><td>Five wrong codes.</td><td>Offer a new code. Consider a short wait.</td></tr>
+      <tr><td><code>failed</code></td><td>Couldn't be delivered, for example the number isn't on CoolApp. You aren't charged.</td><td>Ask the person to check the number.</td></tr>
+      <tr><td><code>canceled</code></td><td>Stopped before it was approved.</td><td>Start again.</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Limit</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Code</td><td>6 digits</td></tr>
+      <tr><td>Valid for</td><td>5 minutes</td></tr>
+      <tr><td>Wrong tries</td><td>5, then locked</td></tr>
+      <tr><td>Too many codes</td><td>Too many starts for one number or one business are refused with an HTTP error. Tell the person to try later.</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Problem</th><th>Likely cause</th></tr></thead>
+    <tbody>
+      <tr><td>HTTP 400</td><td>A field is missing or wrong, such as a phone number not in international form.</td></tr>
+      <tr><td>HTTP 401</td><td>Wrong key ID or secret, or the key was deleted.</td></tr>
+      <tr><td>Refused with a live key</td><td>Business not verified yet, or the request came from an IP address the key isn't locked to.</td></tr>
+      <tr><td>Same request key, different body</td><td>You reused a request key for another number. Make a new key for each new send.</td></tr>
+      <tr><td>Test key, no message</td><td>Test keys only send to your team's numbers (and <code>+855000000001</code>, which never gets a message).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <h2>FAQ</h2>
+  <h3>What if the person doesn't have CoolApp?</h3>
+  <p>The verification ends as <code>failed</code> and you pay nothing. Show a clear message and, if you can, another way to sign in.</p>
+  <h3>Do I need the SDK?</h3>
+  <p>No. The SDKs are thin wrappers around two HTTPS calls. Use the <a href="#rest">REST API</a> from any language.</p>
+  <h3>Can I call CoolApp OTP from a mobile app directly?</h3>
+  <p>No. The secret would be in the app, and anyone could take it. Your app calls your server; your server calls CoolApp.</p>
+  <h3>Can I choose the message text?</h3>
+  <p>The message carries your verified brand name. The rest of the text is set by CoolApp so every code looks the same and people learn to trust it.</p>
+  <h3>Several products?</h3>
+  <p>Give each product its own brand and its own key, so customers see the right name.</p>
+  <h3>Where do I get help?</h3>
+  <p>Questions, SDK bugs and ideas for this guide: <a href="https://github.com/CoolApp-Cambodia/OTP-Guide/issues/new/choose">open an issue on GitHub</a>
+    (Java, PHP and REST API alike). Never post a key secret, a real code or a customer's phone number there.</p>
+  <p>Account, billing or security matters: email <a href="mailto:contact@coolapp.com.kh">contact@coolapp.com.kh</a>.</p>
+</section>
+
+<footer>
+  <span>© 2026 CoolApp Co,.LTD.</span>
+  <a href="https://www.coolapp.com.kh">www.coolapp.com.kh</a>
+  <a href="mailto:contact@coolapp.com.kh">contact@coolapp.com.kh</a>
+  <a href="https://github.com/CoolApp-Cambodia/OTP-Guide/issues">Issues</a>
+  <a href="https://packagist.org/packages/coolapp/otp-php-sdk">Packagist</a>
+  <a href="https://central.sonatype.com/artifact/kh.com.coolapp/coolapp-otp-java-sdk">Maven Central</a>
+</footer>
+
+</div>
+</main>
+</div>
+
+<script src="samples/web/coolapp-otp.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

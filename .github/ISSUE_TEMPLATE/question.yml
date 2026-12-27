@@ -1,0 +1,30 @@
+name: Question
+description: Ask how to do something with CoolApp OTP.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [developer guide](https://github.com/CoolApp-Cambodia/OTP-Guide#readme) first. **Never paste a key secret, a real code, or a customer's phone number.**
+  - type: dropdown
+    id: area
+    attributes:
+      label: About
+      options:
+        - Getting started and keys
+        - Java SDK
+        - PHP SDK
+        - REST API
+        - Sign-in flow design
+        - Code screens, buttons and branding
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What you are trying to do and what you have tried.
+    validations:
+      required: true

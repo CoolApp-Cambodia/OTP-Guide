@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · CoolApp OTP sample</title>
+<link rel="stylesheet" href="coolapp-otp.css">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eceef4; font-family: var(--ca-font); padding: 16px; }
+  [data-theme="dark"] body, body[data-theme="dark"] { background: #0d0e1a; }
+  .ca-card { width: 100%; box-shadow: 0 1px 2px rgba(20,24,60,.06), 0 2px 6px rgba(20,24,60,.04); }
+  .lang { position: fixed; top: 12px; right: 12px; display: flex; gap: 6px; }
+  .lang button { border: 1px solid var(--ca-line); background: var(--ca-card); color: var(--ca-ink); border-radius: 999px; padding: 4px 10px; font: 600 12px var(--ca-font); cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ca-pri); border-color: var(--ca-pri); color: #fff; }
+  .stack > * + * { margin-top: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" data-lang="km" aria-pressed="false">ខ្មែរ</button>
+</div>
+
+<main class="ca-card" id="card">
+  <!-- Step 1: phone number -->
+  <form id="phone-step" class="stack" novalidate>
+    <div>
+      <h3 data-t="title1">Sign in</h3>
+      <p data-t="intro1">We'll send a six-digit code to your CoolApp.</p>
+    </div>
+    <div>
+      <label class="ca-field-label" for="phone" data-t="phone">Phone number</label>
+      <input class="ca-text" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="012 345 678" required>
+    </div>
+    <button class="ca-btn ca-btn--block" type="submit" data-t="send">Send code</button>
+    <div class="ca-msg" id="phone-msg" role="alert"></div>
+  </form>
+
+  <!-- Step 2: the code -->
+  <form id="code-step" hidden novalidate>
+    <span class="ca-badge">
+      <svg viewBox="0 0 300 300" aria-hidden="true"><g transform="translate(0 300) scale(.1 -.1)"><path fill="#1750C5" d="M1314 2606 c-350 -57 -652 -272 -822 -586 -141 -260 -171 -602 -76 -886 27 -82 82 -199 115 -246 11 -14 19 -33 19 -43 0 -9 -19 -81 -41 -160 -66 -228 -59 -235 182 -175 l168 42 30 -21 c17 -12 72 -42 123 -66 368 -174 825 -128 1151 116 94 70 228 216 286 311 234 379 226 854 -21 1228 -146 223 -420 410 -686 471 -113 26 -320 33 -428 15z"/><path fill="#fff" d="M1560 2268 c0 -7 -29 -29 -63 -48 -88 -49 -223 -187 -269 -275 -63 -122 -83 -203 -83 -340 1 -138 17 -211 71 -321 93 -189 260 -321 474 -375 116 -29 270 -23 383 15 91 30 87 30 87 12 0 -21 -104 -100 -191 -146 -124 -65 -211 -85 -369 -84 -124 0 -143 3 -230 32 -218 72 -380 215 -476 417 -54 116 -74 207 -74 343 0 374 254 686 625 767 78 17 115 18 115 3z"/></g></svg>
+      <span data-t="badge">Code sent in CoolApp</span>
+    </span>
+    <h3 data-t="title2">Enter the code</h3>
+    <p><span data-t="intro2">Open CoolApp and enter the code we sent to</span> <b id="masked"></b>.</p>
+    <div id="code"></div>
+    <div class="ca-msg" id="code-msg" role="alert"></div>
+    <div class="ca-meta">
+      <span id="timer" aria-live="polite"></span>
+      <button class="ca-link" type="button" id="resend" data-t="resend">Resend code</button>
+    </div>
+    <div class="ca-meta">
+      <button class="ca-link" type="button" id="change" data-t="change">Change number</button>
+    </div>
+  </form>
+
+  <!-- Step 3: done -->
+  <div id="done" hidden>
+    <h3 data-t="title3">You're signed in</h3>
+    <p data-t="intro3">Your server has started a session for this number.</p>
+  </div>
+</main>
+
+<script src="coolapp-otp.js"></script>
+<script>
+(function () {
+  // Change these two paths to match your server. The samples use /otp/start and /otp/check.
+  var START_URL = 'otp/start';
+  var CHECK_URL = 'otp/check';
+  var RESEND_AFTER = 30; // seconds before "Resend code" turns on
+
+  var T = {
+    en: {
+      title1: 'Sign in', intro1: "We'll send a six-digit code to your CoolApp.", phone: 'Phone number', send: 'Send code',
+      badge: 'Code sent in CoolApp', title2: 'Enter the code', intro2: 'Open CoolApp and enter the code we sent to',
+      resend: 'Resend code', resendIn: 'Resend in {s}s', change: 'Change number', expires: 'Code expires in {t}', expired: 'The code has expired.',
+      title3: "You're signed in", intro3: 'Your server has started a session for this number.',
+      invalid_phone: 'Enter a phone number such as 012 345 678.', cannot_send: "We couldn't send a code to this number. Is it on CoolApp?",
+      too_many_codes: 'Too many codes for this number. Try again later.', otp_unavailable: 'Something went wrong. Please try again.',
+      wrong: 'That code is not right. {n} tries left.', start_again: 'Please ask for a new code.', network: 'No connection. Please try again.'
+    },
+    km: {
+      title1: 'ចូលគណនី', intro1: 'យើងនឹងផ្ញើលេខកូដ ៦ ខ្ទង់ ទៅកាន់ CoolApp របស់អ្នក។', phone: 'លេខទូរស័ព្ទ', send: 'ផ្ញើលេខកូដ',
+      badge: 'លេខកូដត្រូវបានផ្ញើតាម CoolApp', title2: 'បញ្ចូលលេខកូដ', intro2: 'សូមបើក CoolApp ហើយបញ្ចូលលេខកូដដែលយើងបានផ្ញើទៅ',
+      resend: 'ផ្ញើលេខកូដម្តងទៀត', resendIn: 'ផ្ញើម្តងទៀតក្នុង {s} វិនាទី', change: 'ប្តូរលេខទូរស័ព្ទ', expires: 'លេខកូដផុតកំណត់ក្នុង {t}', expired: 'លេខកូដបានផុតកំណត់ហើយ។',
+      title3: 'អ្នកបានចូលគណនីរួចរាល់', intro3: 'ម៉ាស៊ីនមេរបស់អ្នកបានបើកវគ្គសម្រាប់លេខនេះ។',
+      invalid_phone: 'សូមបញ្ចូលលេខទូរស័ព្ទ ដូចជា 012 345 678។', cannot_send: 'មិនអាចផ្ញើលេខកូដទៅលេខនេះបានទេ។ តើលេខនេះមាននៅលើ CoolApp ឬទេ?',
+      too_many_codes: 'លេខនេះបានស្នើលេខកូដច្រើនពេក។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។', otp_unavailable: 'មានបញ្ហាកើតឡើង។ សូមព្យាយាមម្តងទៀត។',
+      wrong: 'លេខកូដមិនត្រឹមត្រូវ។ នៅសល់ {n} ដងទៀត។', start_again: 'សូមស្នើលេខកូដថ្មី។', network: 'គ្មានការតភ្ជាប់។ សូមព្យាយាមម្តងទៀត។'
+    }
+  };
+  var lang = 'en';
+  function t(key, vars) {
+    var s = T[lang][key] || T.en[key] || key;
+    Object.keys(vars || {}).forEach(function (k) { s = s.replace('{' + k + '}', vars[k]); });
+    return s;
+  }
+  function render() {
+    document.documentElement.lang = lang;
+    document.getElementById('card').setAttribute('lang', lang);
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.dataset.t); });
+    tick();
+  }
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = b.dataset.lang;
+      document.querySelectorAll('[data-lang]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    });
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var expiresAt = 0, resendAt = 0, timer = null, phone = '', busy = false;
+
+  function post(url, body) {
+    return fetch(url, {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (data) { return { ok: r.ok, data: data }; }); });
+  }
+
+  function msg(id, text, kind) { var el = $(id); el.textContent = text || ''; el.className = 'ca-msg' + (kind ? ' is-' + kind : ''); }
+
+  function tick() {
+    if (!expiresAt) return;
+    var left = Math.max(0, Math.round((expiresAt - Date.now()) / 1000));
+    $('timer').textContent = left ? t('expires', { t: Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') }) : t('expired');
+    var wait = Math.max(0, Math.round((resendAt - Date.now()) / 1000));
+    $('resend').disabled = wait > 0;
+    $('resend').textContent = wait > 0 ? t('resendIn', { s: wait }) : t('resend');
+    if (!left) otp.disable(true);
+  }
+
+  function send() {
+    if (busy) return; busy = true;
+    msg('phone-msg', ''); msg('code-msg', '');
+    return post(START_URL, { phone: phone }).then(function (r) {
+      if (!r.ok) { msg($('code-step').hidden ? 'phone-msg' : 'code-msg', t(r.data.error || 'otp_unavailable'), 'error'); return; }
+      $('masked').textContent = r.data.to;
+      expiresAt = r.data.expiresAt ? Date.parse(r.data.expiresAt) : Date.now() + 5 * 60 * 1000;
+      resendAt = Date.now() + RESEND_AFTER * 1000;
+      $('phone-step').hidden = true; $('code-step').hidden = false;
+      otp.clear(); otp.disable(false); otp.focus();
+      clearInterval(timer); timer = setInterval(tick, 1000); tick();
+    }).catch(function () { msg('phone-msg', t('network'), 'error'); })
+      .finally(function () { busy = false; });
+  }
+
+  var otp = CoolAppOtp.mount($('code'), {
+    style: 'boxes',
+    onComplete: function (code) {
+      if (busy) return; busy = true;
+      otp.disable(true);
+      post(CHECK_URL, { code: code }).then(function (r) {
+        var d = r.data;
+        if (r.ok && d.status === 'approved') {
+          otp.state('ok'); clearInterval(timer);
+          setTimeout(function () { $('code-step').hidden = true; $('done').hidden = false; }, 400);
+        } else if (r.ok && d.status === 'pending') {
+          otp.state('error'); otp.disable(false); otp.clear(); otp.focus();
+          msg('code-msg', t('wrong', { n: d.attemptsLeft }), 'error');
+        } else {
+          otp.state('error');
+          msg('code-msg', t(d.status === 'expired' ? 'expired' : 'start_again'), 'error');
+          resendAt = 0; tick();
+        }
+      }).catch(function () { otp.disable(false); msg('code-msg', t('network'), 'error'); })
+        .finally(function () { busy = false; });
+    }
+  });
+
+  $('phone-step').addEventListener('submit', function (e) { e.preventDefault(); phone = $('phone').value; send(); });
+  $('resend').addEventListener('click', send);
+  $('change').addEventListener('click', function () {
+    clearInterval(timer); expiresAt = 0;
+    $('code-step').hidden = true; $('phone-step').hidden = false; $('phone').focus();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

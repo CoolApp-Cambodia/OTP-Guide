@@ -1,0 +1,30 @@
+name: Guide, design or translation
+description: A mistake or missing part in the guide, the samples, the buttons and icons, or the Khmer text.
+title: "[Guide] "
+labels: ["documentation"]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part
+      options:
+        - Guide text
+        - Code samples
+        - Code screens component
+        - Buttons, icons or brand assets
+        - Khmer wording
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Section name or file path.
+      placeholder: "Sign-in flows → Step-up / samples/web/index.html"
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+      description: For Khmer wording, give the current text and your suggestion.
+    validations:
+      required: true
