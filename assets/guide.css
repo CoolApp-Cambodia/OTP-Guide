@@ -256,3 +256,10 @@ td .ca-icon { width: 16px; height: 16px; vertical-align: -3px; color: var(--pri)
 .btn-imgs figcaption a { color: #0f4abb; font-weight: 600; }
 .btn-imgs figcaption code { background: #f3f4f8; border-color: #e8eaf1; color: #14151c; }
 @media (max-width: 640px) { .kit-label { width: 100%; } }
+
+/* Support card */
+.support-card { display: flex; gap: 16px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; margin-top: 14px; box-shadow: var(--shadow); }
+.support-card > img { width: 48px; height: 48px; flex: none; }
+.support-card b { font-size: 16px; }
+.support-card p { margin: 2px 0 12px; color: var(--ink2); font-size: 14px; }
+.support-actions { display: flex; flex-wrap: wrap; gap: 8px; }

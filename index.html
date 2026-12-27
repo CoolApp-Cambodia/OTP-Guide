@@ -748,13 +748,26 @@ Route::post('/otp/check', [OtpController::class, 'check'])-&gt;middleware('throt
   <h3>Where do I get help?</h3>
   <p>Questions, SDK bugs and ideas for this guide: <a href="https://github.com/CoolApp-Cambodia/OTP-Guide/issues/new/choose">open an issue on GitHub</a>
     (Java, PHP and REST API alike). Never post a key secret, a real code or a customer's phone number there.</p>
-  <p>Account, billing or security matters: email <a href="mailto:contact@coolapp.com.kh">contact@coolapp.com.kh</a>.</p>
+  <div class="support-card">
+    <img src="assets/brand/coolapp-logo.svg" alt="">
+    <div>
+      <b>CoolApp Support · 24 hours</b>
+      <p>Account, billing, delivery or security matters: talk to the CoolApp call center.</p>
+      <div class="support-actions">
+        <a class="ca-btn ca-btn--brand ca-btn--sm" href="https://me.coolapp.chat/#acc/iGmA9VKRRhqQKs4CML2_Sw" target="_blank" rel="noopener"><svg class="ca-logo" aria-hidden="true"><use href="#ca-coolapp"/></svg><span>Chat in CoolApp</span></a>
+        <a class="ca-btn ca-btn--outline ca-btn--sm" href="tel:+85578818080"><svg class="ca-icon" aria-hidden="true"><use href="#ca-phone"/></svg><span>078 818 080</span></a>
+        <a class="ca-btn ca-btn--ghost ca-btn--sm" href="mailto:contact@coolapp.com.kh"><span>contact@coolapp.com.kh</span></a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <footer>
   <span>© 2026 CoolApp Co,.LTD.</span>
   <a href="https://www.coolapp.com.kh">www.coolapp.com.kh</a>
   <a href="mailto:contact@coolapp.com.kh">contact@coolapp.com.kh</a>
+  <a href="https://me.coolapp.chat/#acc/iGmA9VKRRhqQKs4CML2_Sw" target="_blank" rel="noopener">Support in CoolApp</a>
+  <a href="tel:+85578818080">Support 078 818 080</a>
   <a href="https://github.com/CoolApp-Cambodia/OTP-Guide/issues">Issues</a>
   <a href="https://packagist.org/packages/coolapp/otp-php-sdk">Packagist</a>
   <a href="https://central.sonatype.com/artifact/kh.com.coolapp/coolapp-otp-java-sdk">Maven Central</a>

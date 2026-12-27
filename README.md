@@ -54,3 +54,11 @@ Leave out build output such as `samples/java-spring-boot/target/` and `samples/p
   `assets/guide.js` and `samples/web/index.html`.
 - **Product facts.** Pricing, limits and the onboarding steps follow the CoolApp Business
   portal as of December 2026. Update them if the portal changes.
+
+## Help and issues
+
+Questions and bug reports: [open an issue](https://github.com/CoolApp-Cambodia/OTP-Guide/issues/new/choose).
+Never post a key secret, a real code or a customer's phone number.
+
+CoolApp Support, 24 hours: [chat in CoolApp](https://me.coolapp.chat/#acc/iGmA9VKRRhqQKs4CML2_Sw) or call
+078 818 080 (+855 78 818 080).

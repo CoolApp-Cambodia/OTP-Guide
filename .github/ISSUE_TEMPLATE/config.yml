@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: CoolApp Support (24 hours) · call 078 818 080
+    url: https://me.coolapp.chat/#acc/iGmA9VKRRhqQKs4CML2_Sw
+    about: Chat with the CoolApp call center in CoolApp, or call +855 78 818 080, for account, billing or delivery problems.
   - name: Account, billing or security
     url: mailto:contact@coolapp.com.kh
     about: Email CoolApp for anything about your business account, charges, or a security problem. Don't report security problems in a public issue.
